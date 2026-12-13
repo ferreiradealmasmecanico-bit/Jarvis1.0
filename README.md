@@ -21,11 +21,15 @@ Em **Config** você escolhe como o Jarvins funciona:
 
 ## Como usar
 
-1. Instale o módulo `Jarvin-Magisk-v2_2.zip` no Magisk e reinicie.
+1. Instale o módulo `Jarvin-Magisk-v2_3.zip` no Magisk e reinicie.
 2. Instale o APK e permita o acesso root quando o Magisk perguntar.
 3. A linha abaixo do título mostra `Root ✔ · Módulo Jarvin ✔`.
 4. Em Config, escolha o modo 2, informe o servidor, o modelo e a chave da API.
 5. Peça, por exemplo: "como está minha bateria?", "libera espaço", "tem vírus no celular?".
+
+No módulo 2.3 ou mais recente que ofereça o instalador, o atalho **Instalar jq** aparece
+junto aos comandos. Toque nele para instalar o jq pelo módulo; o app não instala nada
+automaticamente.
 
 ## Gerar o APK
 

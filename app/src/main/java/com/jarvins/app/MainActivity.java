@@ -58,8 +58,10 @@ public class MainActivity extends Activity {
 
     // Verifica root e se o módulo Jarvin está instalado (caminho do sistema ou da pasta do Magisk)
     private static final String CHECK_CMD =
-            "id; if [ -x /system/bin/jarvin ] || [ -x /data/adb/modules/jarvin/system/bin/jarvin ]; "
-                    + "then echo MOD_OK; else echo MOD_NO; fi";
+            "id; J=/system/bin/jarvin; [ -x \"$J\" ] || J=/data/adb/modules/jarvin/system/bin/jarvin; "
+                    + "if [ -x \"$J\" ]; then echo MOD_OK; "
+                    + "grep -Fq 'instalar-jq) cmd_instalar_jq' \"$J\" && echo JQ_INSTALL_OK; "
+                    + "else echo MOD_NO; fi";
 
     private static final int MAX_ROUNDS = 6;
 
@@ -92,6 +94,7 @@ public class MainActivity extends Activity {
     private EditText input;
     private Button sendBtn;
     private TextView statusLine;
+    private TextView jqInstallChip;
     private HorizontalScrollView chips;
     private JSONArray history = new JSONArray();
     private boolean busy = false;
@@ -214,6 +217,22 @@ public class MainActivity extends Activity {
             cp.setMargins(dp(4), 0, dp(4), 0);
             row.addView(c, cp);
         }
+        jqInstallChip = new TextView(this);
+        jqInstallChip.setText("Instalar jq");
+        jqInstallChip.setTextColor(Color.WHITE);
+        jqInstallChip.setTextSize(14);
+        jqInstallChip.setPadding(dp(14), dp(8), dp(14), dp(8));
+        jqInstallChip.setBackground(rounded(COLOR_BOT, 18));
+        jqInstallChip.setVisibility(View.GONE);
+        jqInstallChip.setOnClickListener(new View.OnClickListener() {
+            @Override
+            public void onClick(View v) {
+                submitShortcut("instalar-jq");
+            }
+        });
+        LinearLayout.LayoutParams jqParams = new LinearLayout.LayoutParams(WRAP, WRAP);
+        jqParams.setMargins(dp(4), 0, dp(4), 0);
+        row.addView(jqInstallChip, jqParams);
         chips.addView(row, new FrameLayout.LayoutParams(WRAP, WRAP));
         root.addView(chips, new LinearLayout.LayoutParams(MATCH, WRAP));
 
@@ -368,6 +387,7 @@ public class MainActivity extends Activity {
             public void run() {
                 boolean root = false;
                 boolean mod = false;
+                boolean canInstallJq = false;
                 String err = null;
                 try {
                     Process p = new ProcessBuilder("su", "-c", CHECK_CMD)
@@ -376,9 +396,17 @@ public class MainActivity extends Activity {
                     p.waitFor();
                     root = out.contains("uid=0");
                     mod = out.contains("MOD_OK");
+                    canInstallJq = out.contains("JQ_INSTALL_OK");
                 } catch (Exception e) {
                     err = describeModule(e);
                 }
+                final boolean showJqInstall = root && mod && canInstallJq;
+                runOnUiThread(new Runnable() {
+                    @Override
+                    public void run() {
+                        jqInstallChip.setVisibility(showJqInstall ? View.VISIBLE : View.GONE);
+                    }
+                });
                 if (err != null) {
                     setStatus("Sem root: " + err, COLOR_BAD);
                 } else if (!root) {
