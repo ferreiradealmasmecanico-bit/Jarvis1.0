@@ -23,6 +23,8 @@ jobs:
 
       - name: Preparar Android SDK
         uses: android-actions/setup-android@v3
+        with:
+          packages: platform-tools
 
       - name: Instalar plataforma e build-tools
         run: sdkmanager "platforms;android-34" "build-tools;34.0.0"
