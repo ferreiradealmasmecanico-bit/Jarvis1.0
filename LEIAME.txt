@@ -1,0 +1,12 @@
+JARVINS - projeto Android (interface HUD azul conforme a imagem)
+
+COMO GERAR O APK SEM COMPUTADOR (pelo celular):
+1. Crie uma conta/repositório no GitHub e envie todo o conteúdo desta pasta.
+2. Abra a aba "Actions" > "Build APK" > "Run workflow".
+3. Ao terminar, baixe o artefato "Jarvins-apk" (app-debug.apk) e instale.
+
+COMO GERAR NO PC (Android Studio): abra a pasta e use Build > Build APK(s).
+
+Onde mexer na interface: app/src/main/java/com/jarvins/app/MainActivity.java
+ - cores no topo do arquivo (COLOR_*), método buildUi()
+ - imagens: app/src/main/res/drawable-nodpi/hero.png e logo_reactor.png
